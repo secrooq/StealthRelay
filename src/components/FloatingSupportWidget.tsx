@@ -114,6 +114,7 @@ export default function FloatingSupportWidget() {
             <button 
               onClick={() => setIsOpen(false)}
               className="p-1.5 bg-white/5 hover:bg-white/10 border border-white/5 rounded-lg transition text-slate-400 hover:text-white"
+              aria-label="Close Hub"
             >
               <X className="w-4 h-4" />
             </button>
@@ -132,6 +133,7 @@ export default function FloatingSupportWidget() {
                 <button
                   key={t.id}
                   onClick={() => setActiveTab(t.id as Tab)}
+                  aria-label={t.label}
                   className={`flex-1 flex flex-col items-center justify-center gap-1 py-2 rounded-lg transition-all ${
                     active 
                       ? "bg-emerald-500/10 text-emerald-400 shadow-inner border border-emerald-500/10" 
@@ -188,6 +190,7 @@ export default function FloatingSupportWidget() {
                     type="submit" 
                     disabled={!userInput.trim() || isTyping}
                     className="w-10 h-10 bg-emerald-500/10 hover:bg-emerald-500 border border-emerald-500/30 hover:border-emerald-400 text-emerald-400 hover:text-black rounded-xl flex items-center justify-center transition-all duration-200 disabled:opacity-30 disabled:hover:bg-emerald-500/10 disabled:hover:text-emerald-400"
+                    aria-label="Send Message"
                   >
                     <Send className="w-4 h-4" />
                   </button>
