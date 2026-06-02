@@ -1,0 +1,4 @@
+## 2024-05-24 - Cross-Site Scripting (XSS) in JSON-LD Schema Script Injection
+**Vulnerability:** XSS vulnerability was found where `JSON.stringify` was used directly inside `dangerouslySetInnerHTML` to inject structured schema data (`application/ld+json`) into inline `<script>` tags without escaping HTML brackets.
+**Learning:** `JSON.stringify()` alone is insufficient to prevent XSS when injecting dynamic text inside `<script>` blocks because an attacker could submit payload strings like `</script><script>alert(1)</script>`, effectively breaking out of the JSON string and executing arbitrary Javascript.
+**Prevention:** When injecting dynamic Javascript variables into inline `<script>` blocks using `JSON.stringify()`, always escape HTML tags by replacing `<` with `\u003c` and `>` with `\u003e` (e.g., `JSON.stringify(val).replace(/</g, '\u003c').replace(/>/g, '\u003e')`).

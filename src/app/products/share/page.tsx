@@ -144,7 +144,7 @@ export default function ShareProductPage() {
               "priceCurrency": "USD",
               "availability": "https://schema.org/InStock"
             }
-          })
+          }).replace(/</g, '\\u003c').replace(/>/g, '\\u003e')
         }}
       />
     </div>
