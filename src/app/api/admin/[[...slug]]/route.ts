@@ -202,54 +202,45 @@ export async function GET(request: Request, context: { params: Promise<{ slug?: 
 
       if (db) {
         try {
-          const fileStats: any = await db.prepare(`
-            SELECT COUNT(*) as total_files, COALESCE(SUM(file_size), 0) as total_bytes
-            FROM vault_files
-          `).first();
-          if (fileStats) {
-            fileCount = Number(fileStats.total_files || 0);
-            totalCapacity = Number(fileStats.total_bytes || 0);
-          }
-        } catch (e: any) {
-          logger.error("ADMIN_STATS: Failed to query vault_files.", e.message);
-        }
+          const [fileRes, emailRes, userRes, secretRes]: any = await db.batch([
+            db.prepare(`
+              SELECT COUNT(*) as total_files, COALESCE(SUM(file_size), 0) as total_bytes
+              FROM vault_files
+            `),
+            db.prepare(`
+              SELECT COUNT(*) as total_aliases, COALESCE(SUM(forward_count), 0) as total_forwards
+              FROM relay_aliases
+            `),
+            db.prepare(`
+              SELECT COUNT(DISTINCT user_id) as total_users
+              FROM vault_users
+            `),
+            db.prepare(`
+              SELECT COUNT(*) as active_secrets
+              FROM stealth_secrets
+              WHERE is_viewed = 0 AND expires_at > datetime('now')
+            `)
+          ]);
 
-        try {
-          const emailStats: any = await db.prepare(`
-            SELECT COUNT(*) as total_aliases, COALESCE(SUM(forward_count), 0) as total_forwards
-            FROM relay_aliases
-          `).first();
-          if (emailStats) {
-            aliasCount = Number(emailStats.total_aliases || 0);
-            forwardCount = Number(emailStats.total_forwards || 0);
+          if (fileRes?.results?.[0]) {
+            fileCount = Number(fileRes.results[0].total_files || 0);
+            totalCapacity = Number(fileRes.results[0].total_bytes || 0);
           }
-        } catch (e: any) {
-          logger.error("ADMIN_STATS: Failed to query relay_aliases.", e.message);
-        }
 
-        try {
-          const userStats: any = await db.prepare(`
-            SELECT COUNT(DISTINCT user_id) as total_users 
-            FROM vault_users
-          `).first();
-          if (userStats) {
-            userCount = Number(userStats.total_users || 0);
+          if (emailRes?.results?.[0]) {
+            aliasCount = Number(emailRes.results[0].total_aliases || 0);
+            forwardCount = Number(emailRes.results[0].total_forwards || 0);
           }
-        } catch (e: any) {
-          logger.error("ADMIN_STATS: Failed to query vault_users.", e.message);
-        }
 
-        try {
-          const secretStats: any = await db.prepare(`
-            SELECT COUNT(*) as active_secrets 
-            FROM stealth_secrets 
-            WHERE is_viewed = 0 AND expires_at > datetime('now')
-          `).first();
-          if (secretStats) {
-            secretCount = Number(secretStats.active_secrets || 0);
+          if (userRes?.results?.[0]) {
+            userCount = Number(userRes.results[0].total_users || 0);
+          }
+
+          if (secretRes?.results?.[0]) {
+            secretCount = Number(secretRes.results[0].active_secrets || 0);
           }
         } catch (e: any) {
-          logger.error("ADMIN_STATS: Failed to query stealth_secrets.", e.message);
+          logger.error("ADMIN_STATS: Failed to query overview stats.", e.message);
         }
       }
 
