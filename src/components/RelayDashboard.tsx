@@ -701,6 +701,7 @@ export function RelayDashboard() {
                                   onClick={() => handleDeleteDomain(dom.id)}
                                   className="text-slate-500 hover:text-red-400 transition-colors p-1"
                                   title="Delete Custom Domain Suffix"
+                                  aria-label="Delete Custom Domain Suffix"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
                                 </button>
@@ -828,6 +829,7 @@ export function RelayDashboard() {
                         onClick={() => handleCopy(alias.alias_address, alias.id)}
                         className="ml-2 p-2 bg-white/5 hover:bg-white/10 text-slate-200 hover:text-white rounded-lg transition-all"
                         title="Copy"
+                        aria-label="Copy alias address"
                       >
                         {copiedId === alias.id ? <Check className="w-4 h-4 text-[#4ade80]" /> : <Copy className="w-4 h-4" />}
                       </button>
@@ -849,6 +851,8 @@ export function RelayDashboard() {
                           ? 'bg-[#d4af37] text-[#141310] border-[#d4af37]' 
                           : 'bg-white/5 text-slate-100 border-white/10 hover:bg-white/10'
                       }`}
+                      aria-expanded={expandedId === alias.id}
+                      aria-controls={`crypto-panel-${alias.id}`}
                     >
                       <KeyRound className="w-4 h-4" />
                       Settings
@@ -870,6 +874,7 @@ export function RelayDashboard() {
                     onClick={() => burnAlias(alias.id)}
                     className="p-2.5 text-slate-200 hover:text-red-400 hover:bg-red-950/20 rounded-xl transition-all group-hover:text-slate-100"
                     title="Delete Permanently"
+                    aria-label="Delete Permanently"
                   >
                     <Trash2 className="w-5 h-5" />
                   </button>
@@ -878,7 +883,7 @@ export function RelayDashboard() {
 
               {/* EXPANDED CRYPTO PANEL */}
               {expandedId === alias.id && (
-                <div className="border-t border-white/10 bg-black/40 p-6 animate-in slide-in-from-top-2 duration-300">
+                <div id={`crypto-panel-${alias.id}`} className="border-t border-white/10 bg-black/40 p-6 animate-in slide-in-from-top-2 duration-300">
                   <div className="flex flex-col md:flex-row gap-8">
                     
                     {/* Left: The Toggle & Explain */}
