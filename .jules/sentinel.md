@@ -1,0 +1,4 @@
+## 2024-05-24 - Prevent XSS in inline JSON injection and DOM updates
+**Vulnerability:** Found `JSON.stringify()` injecting user input directly into a `<script>` tag without escaping HTML characters in `src/app/api/auth/magic/callback/route.ts`. Also found `div.innerHTML = '&gt; ' + text;` used for DOM manipulation.
+**Learning:** `JSON.stringify()` does not escape HTML characters, meaning if user-controlled input (like an email query parameter) contains `</script><script>alert(1)</script>`, it can result in a Cross-Site Scripting (XSS) vulnerability when rendered inside inline `<script>` tags on the server side. Additionally, using `innerHTML` instead of `textContent` creates further XSS risks.
+**Prevention:** When injecting dynamic variables via `JSON.stringify()` into inline `<script>` blocks, always replace `<` with `\u003c` and `>` with `\u003e`. Also prefer `textContent` (or `innerText`) over `innerHTML` when inserting text into the DOM.
