@@ -538,8 +538,10 @@ export async function GET(request: Request, context: { params: Promise<{ slug?: 
 }
 
 async function verifyTurnstile(token: string, secretKey?: string): Promise<boolean> {
-  const secret = secretKey || "1x00000000000000000000000000000000AA";
-  if (secret.startsWith("1x")) return true; // Bypass for dummy keys in dev
+  const secret = secretKey || process.env.TURNSTILE_SECRET_KEY;
+  if (!secret) return false;
+  // Bypass for dummy keys ONLY in non-production environments
+  if (secret.startsWith("1x") && process.env.NODE_ENV !== "production") return true;
   
   const formData = new FormData();
   formData.append("secret", secret);
