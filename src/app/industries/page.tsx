@@ -136,7 +136,7 @@ export default function IndustriesPage() {
               "@type": "Organization",
               "name": "StealthRelay"
             }
-          })
+          }).replace(/</g, '\\u003c').replace(/>/g, '\\u003e')
         }}
       />
     </div>
