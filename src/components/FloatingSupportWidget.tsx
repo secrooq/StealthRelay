@@ -114,6 +114,7 @@ export default function FloatingSupportWidget() {
             <button 
               onClick={() => setIsOpen(false)}
               className="p-1.5 bg-white/5 hover:bg-white/10 border border-white/5 rounded-lg transition text-slate-400 hover:text-white"
+              aria-label="Close Support Terminal"
             >
               <X className="w-4 h-4" />
             </button>
@@ -188,6 +189,7 @@ export default function FloatingSupportWidget() {
                     type="submit" 
                     disabled={!userInput.trim() || isTyping}
                     className="w-10 h-10 bg-emerald-500/10 hover:bg-emerald-500 border border-emerald-500/30 hover:border-emerald-400 text-emerald-400 hover:text-black rounded-xl flex items-center justify-center transition-all duration-200 disabled:opacity-30 disabled:hover:bg-emerald-500/10 disabled:hover:text-emerald-400"
+                    aria-label="Send message"
                   >
                     <Send className="w-4 h-4" />
                   </button>
@@ -322,7 +324,8 @@ export default function FloatingSupportWidget() {
             ? "bg-white text-black border-white scale-95 rotate-90" 
             : "bg-emerald-500 text-black border-emerald-400 hover:scale-105 shadow-[0_0_25px_rgba(16,185,129,0.3)] hover:shadow-[0_0_40px_rgba(16,185,129,0.5)] animate-bounce-subtle"
         }`}
-        aria-label="Open Support Terminal"
+        aria-label={isOpen ? "Close Support Terminal" : "Open Support Terminal"}
+        aria-expanded={isOpen}
       >
         {isOpen ? <X className="w-6 h-6" /> : <MessageSquare className="w-6 h-6 group-hover:rotate-3 transition-transform" />}
       </button>
