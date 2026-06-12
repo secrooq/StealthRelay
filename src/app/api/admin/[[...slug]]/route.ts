@@ -202,54 +202,27 @@ export async function GET(request: Request, context: { params: Promise<{ slug?: 
 
       if (db) {
         try {
-          const fileStats: any = await db.prepare(`
-            SELECT COUNT(*) as total_files, COALESCE(SUM(file_size), 0) as total_bytes
-            FROM vault_files
-          `).first();
-          if (fileStats) {
-            fileCount = Number(fileStats.total_files || 0);
-            totalCapacity = Number(fileStats.total_bytes || 0);
-          }
-        } catch (e: any) {
-          logger.error("ADMIN_STATS: Failed to query vault_files.", e.message);
-        }
+          // ⚡ Bolt: Combines 4 sequential database queries into a single batch request to prevent N+1 network latency
+          const batchResults = await db.batch([
+            db.prepare(`SELECT COUNT(*) as total_files, COALESCE(SUM(file_size), 0) as total_bytes FROM vault_files`),
+            db.prepare(`SELECT COUNT(*) as total_aliases, COALESCE(SUM(forward_count), 0) as total_forwards FROM relay_aliases`),
+            db.prepare(`SELECT COUNT(DISTINCT user_id) as total_users FROM vault_users`),
+            db.prepare(`SELECT COUNT(*) as active_secrets FROM stealth_secrets WHERE is_viewed = 0 AND expires_at > datetime('now')`)
+          ]);
 
-        try {
-          const emailStats: any = await db.prepare(`
-            SELECT COUNT(*) as total_aliases, COALESCE(SUM(forward_count), 0) as total_forwards
-            FROM relay_aliases
-          `).first();
-          if (emailStats) {
-            aliasCount = Number(emailStats.total_aliases || 0);
-            forwardCount = Number(emailStats.total_forwards || 0);
-          }
-        } catch (e: any) {
-          logger.error("ADMIN_STATS: Failed to query relay_aliases.", e.message);
-        }
+          const fileStats: any = batchResults[0]?.results?.[0] || {};
+          const emailStats: any = batchResults[1]?.results?.[0] || {};
+          const userStats: any = batchResults[2]?.results?.[0] || {};
+          const secretStats: any = batchResults[3]?.results?.[0] || {};
 
-        try {
-          const userStats: any = await db.prepare(`
-            SELECT COUNT(DISTINCT user_id) as total_users 
-            FROM vault_users
-          `).first();
-          if (userStats) {
-            userCount = Number(userStats.total_users || 0);
-          }
+          fileCount = Number(fileStats.total_files || 0);
+          totalCapacity = Number(fileStats.total_bytes || 0);
+          aliasCount = Number(emailStats.total_aliases || 0);
+          forwardCount = Number(emailStats.total_forwards || 0);
+          userCount = Number(userStats.total_users || 0);
+          secretCount = Number(secretStats.active_secrets || 0);
         } catch (e: any) {
-          logger.error("ADMIN_STATS: Failed to query vault_users.", e.message);
-        }
-
-        try {
-          const secretStats: any = await db.prepare(`
-            SELECT COUNT(*) as active_secrets 
-            FROM stealth_secrets 
-            WHERE is_viewed = 0 AND expires_at > datetime('now')
-          `).first();
-          if (secretStats) {
-            secretCount = Number(secretStats.active_secrets || 0);
-          }
-        } catch (e: any) {
-          logger.error("ADMIN_STATS: Failed to query stealth_secrets.", e.message);
+          logger.error("ADMIN_STATS: Failed to execute db.batch for overview stats.", e.message);
         }
       }
 
