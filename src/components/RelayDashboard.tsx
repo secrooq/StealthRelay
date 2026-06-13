@@ -701,6 +701,7 @@ export function RelayDashboard() {
                                   onClick={() => handleDeleteDomain(dom.id)}
                                   className="text-slate-500 hover:text-red-400 transition-colors p-1"
                                   title="Delete Custom Domain Suffix"
+                                  aria-label="Delete Custom Domain Suffix"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
                                 </button>
@@ -844,6 +845,8 @@ export function RelayDashboard() {
                   <div className="flex gap-2">
                     <button
                       onClick={() => setExpandedId(expandedId === alias.id ? null : alias.id)}
+                      aria-expanded={expandedId === alias.id}
+                      aria-label="Toggle Settings"
                       className={`flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-bold font-mono uppercase tracking-wider transition-all border ${
                         expandedId === alias.id 
                           ? 'bg-[#d4af37] text-[#141310] border-[#d4af37]' 
@@ -860,6 +863,7 @@ export function RelayDashboard() {
                       className={`flex items-center gap-1.5 px-4 py-2 rounded-xl font-bold font-mono uppercase text-xs tracking-widest transition-all border ${alias.is_active 
                         ? 'bg-[#4ade80]/10 border-[#4ade80]/30 text-[#4ade80] hover:bg-[#4ade80]/20' 
                         : 'bg-slate-800/50 border-slate-700 text-slate-200 hover:bg-slate-700/50'}`}
+                      aria-label={alias.is_active ? 'Pause Alias' : 'Activate Alias'}
                     >
                       <Power className="w-4 h-4" />
                       <span className="hidden sm:inline">{alias.is_active ? 'ACTIVE' : 'PAUSED'}</span>
@@ -870,6 +874,7 @@ export function RelayDashboard() {
                     onClick={() => burnAlias(alias.id)}
                     className="p-2.5 text-slate-200 hover:text-red-400 hover:bg-red-950/20 rounded-xl transition-all group-hover:text-slate-100"
                     title="Delete Permanently"
+                    aria-label="Delete Permanently"
                   >
                     <Trash2 className="w-5 h-5" />
                   </button>
