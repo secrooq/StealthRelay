@@ -828,6 +828,7 @@ export function RelayDashboard() {
                         onClick={() => handleCopy(alias.alias_address, alias.id)}
                         className="ml-2 p-2 bg-white/5 hover:bg-white/10 text-slate-200 hover:text-white rounded-lg transition-all"
                         title="Copy"
+                        aria-label="Copy alias address"
                       >
                         {copiedId === alias.id ? <Check className="w-4 h-4 text-[#4ade80]" /> : <Copy className="w-4 h-4" />}
                       </button>
@@ -870,6 +871,7 @@ export function RelayDashboard() {
                     onClick={() => burnAlias(alias.id)}
                     className="p-2.5 text-slate-200 hover:text-red-400 hover:bg-red-950/20 rounded-xl transition-all group-hover:text-slate-100"
                     title="Delete Permanently"
+                    aria-label="Delete alias permanently"
                   >
                     <Trash2 className="w-5 h-5" />
                   </button>
@@ -895,6 +897,8 @@ export function RelayDashboard() {
                           <input 
                             type="checkbox" 
                             className="sr-only peer"
+                            role="switch"
+                            aria-checked={alias.encryption_enabled === 1}
                             checked={alias.encryption_enabled === 1}
                             onChange={(e) => updateCryptoConfig(alias.id, e.target.checked ? 1 : 0, alias.pgp_public_key || '')}
                           />
