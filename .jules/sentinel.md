@@ -1,0 +1,4 @@
+## 2024-06-14 - Fix Hardcoded 2FA Bypass Secret
+**Vulnerability:** A hardcoded plaintext string (`stealth_dev_bypass_root_2026`) was present in `src/auth.ts` acting as a backdoor bypass for Two-Factor Authentication. If `ADMIN_BYPASS_SECRET` was unset in the environment, the bypass would fallback to this known value.
+**Learning:** Development bypasses should never default to a known static secret. The codebase expected an environment variable but provided a dangerous fallback, creating a critical vulnerability in the core authentication flow.
+**Prevention:** Always initialize optional bypass secrets to `null`. Strict checks must enforce that a bypass is only possible if the environment explicitly provides a valid token, and truthy validation must be applied to prevent accidental null-matching or fallback usage.
