@@ -1,0 +1,4 @@
+## 2026-06-15 - Hardcoded 2FA Bypass Secret
+**Vulnerability:** A hardcoded backdoor secret (`stealth_dev_bypass_root_2026`) existed in the `auth.ts` 2FA verification logic. If the `ADMIN_BYPASS_SECRET` environment variable was not set, it fell back to this static string, potentially allowing unauthorized access to any account with 2FA enabled.
+**Learning:** Hardcoded secrets left in the code for development or fallback purposes pose a severe risk if deployed to production without the overriding environment variables being properly configured.
+**Prevention:** Never use hardcoded fallback values for cryptographic secrets or bypass mechanisms. Always default bypass secrets to `null` and strictly require explicit environment variables. If the variable is missing, the bypass feature should securely fail closed.
