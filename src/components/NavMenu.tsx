@@ -69,7 +69,8 @@ export default function NavMenu() {
         <button 
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           className="p-2 text-slate-200 hover:text-[#e5c158] transition focus:outline-none shrink-0 z-10"
-          aria-label="Toggle Navigation Menu"
+          aria-label={isMobileMenuOpen ? "Close Navigation Menu" : "Open Navigation Menu"}
+          aria-expanded={isMobileMenuOpen}
         >
           {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
