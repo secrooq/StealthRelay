@@ -69,7 +69,8 @@ export default function NavMenu() {
         <button 
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           className="p-2 text-slate-200 hover:text-[#e5c158] transition focus:outline-none shrink-0 z-10"
-          aria-label="Toggle Navigation Menu"
+          aria-label={isMobileMenuOpen ? "Close Navigation Menu" : "Open Navigation Menu"}
+          aria-expanded={isMobileMenuOpen}
         >
           {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
@@ -100,6 +101,8 @@ export default function NavMenu() {
             <button 
               onClick={() => setIsMobileProfileOpen(!isMobileProfileOpen)}
               className="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[#e5c158] font-mono font-bold text-xs shadow-sm focus:outline-none"
+              aria-label={isMobileProfileOpen ? "Close Mobile Profile" : "Open Mobile Profile"}
+              aria-expanded={isMobileProfileOpen}
             >
               {session?.user?.email ? session.user.email.charAt(0).toUpperCase() : 'U'}
             </button>
@@ -130,7 +133,7 @@ export default function NavMenu() {
           <>
             {/* Product Dropdown */}
             <div className="relative group py-4">
-              <button className="flex items-center gap-1 text-[13px] font-mono uppercase tracking-widest text-slate-100 hover:text-[#e5c158] transition-colors duration-200">
+              <button className="flex items-center gap-1 text-[13px] font-mono uppercase tracking-widest text-slate-100 hover:text-[#e5c158] transition-colors duration-200" aria-haspopup="true">
                 Product <ChevronDown className="w-3 h-3 text-slate-400 group-hover:rotate-180 transition-transform duration-300" />
               </button>
               <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 absolute top-full left-[-80px] mt-1 w-96 rounded-xl border border-neutral-850 bg-black/95 backdrop-blur-xl p-3 shadow-2xl transition-all duration-300 translate-y-2 group-hover:translate-y-0 z-50 grid grid-cols-1 gap-1">
@@ -419,6 +422,8 @@ export default function NavMenu() {
               <button 
                 onClick={() => setIsUserDropdownOpen(!isUserDropdownOpen)}
                 className="flex items-center gap-2 text-sm font-sans font-medium text-slate-300 hover:text-white transition focus:outline-none"
+                aria-expanded={isUserDropdownOpen}
+                aria-haspopup="true"
               >
                 <div className="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[#e5c158] font-bold text-sm shadow-sm hover:bg-slate-700 transition duration-300">
                   {session.user?.email ? session.user.email.charAt(0).toUpperCase() : 'U'}
