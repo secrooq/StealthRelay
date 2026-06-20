@@ -69,6 +69,7 @@ export default function NavMenu() {
         <button 
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           className="p-2 text-slate-200 hover:text-[#e5c158] transition focus:outline-none shrink-0 z-10"
+          aria-expanded={isMobileMenuOpen}
           aria-label="Toggle Navigation Menu"
         >
           {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -419,6 +420,8 @@ export default function NavMenu() {
               <button 
                 onClick={() => setIsUserDropdownOpen(!isUserDropdownOpen)}
                 className="flex items-center gap-2 text-sm font-sans font-medium text-slate-300 hover:text-white transition focus:outline-none"
+                aria-expanded={isUserDropdownOpen}
+                aria-haspopup="true"
               >
                 <div className="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[#e5c158] font-bold text-sm shadow-sm hover:bg-slate-700 transition duration-300">
                   {session.user?.email ? session.user.email.charAt(0).toUpperCase() : 'U'}
