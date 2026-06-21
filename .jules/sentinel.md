@@ -1,0 +1,4 @@
+## 2025-06-21 - Remove Hardcoded NextAuth Secret Fallbacks
+**Vulnerability:** The application was using a hardcoded NextAuth secret (`stealth_relay_nextauth_secret_key_edge_v1_2026`) as a fallback in `src/auth.ts` and `src/middleware.ts`. This was injected dynamically if `process.env.AUTH_SECRET` was absent, defeating fail-secure principles.
+**Learning:** Defaulting security variables such as `AUTH_SECRET` to hardcoded string values avoids immediate application crashes but leaves the application vulnerable if environments are misconfigured, potentially allowing unauthorized token generation.
+**Prevention:** Always implement a 'fail closed' or 'fail securely' pattern for critical secrets. Never use hardcoded strings as fallbacks for cryptographic secrets in codebase defaults; NextAuth must be forced to fail on initialization if `AUTH_SECRET` is missing.
