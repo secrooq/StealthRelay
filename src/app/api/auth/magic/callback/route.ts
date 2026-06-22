@@ -156,7 +156,7 @@ export async function GET(req: Request) {
 
             function addLog(text, isError = false) {
               const div = document.createElement('div');
-              div.innerHTML = '&gt; ' + text;
+              div.textContent = '> ' + text;
               if (isError) div.className = 'error-text';
               logBox.appendChild(div);
               logBox.scrollTop = logBox.scrollHeight;
