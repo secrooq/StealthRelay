@@ -389,7 +389,7 @@ export default function SecretUploader() {
                     <ShieldAlert className="w-4 h-4 mr-2 text-purple-400" />
                     AI Anti-Toxicity
                   </label>
-                  <button type="button" role="switch" aria-checked={useAiScan} onClick={() => setUseAiScan(!useAiScan)} className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${useAiScan ? 'bg-purple-500' : 'bg-gray-600'}`}>
+                  <button type="button" role="switch" aria-checked={useAiScan} aria-label="Toggle AI anti-toxicity" onClick={() => setUseAiScan(!useAiScan)} className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${useAiScan ? 'bg-purple-500' : 'bg-gray-600'}`}>
                     <span className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${useAiScan ? 'translate-x-5' : 'translate-x-1'}`} />
                   </button>
                 </div>
@@ -402,7 +402,7 @@ export default function SecretUploader() {
                     <Trash2 className="w-4 h-4 mr-2 text-red-400" />
                     Bleach Metadata
                   </label>
-                  <button type="button" role="switch" aria-checked={stripMetadata} onClick={() => setStripMetadata(!stripMetadata)} className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${stripMetadata ? 'bg-red-500' : 'bg-gray-600'}`}>
+                  <button type="button" role="switch" aria-checked={stripMetadata} aria-label="Toggle metadata bleaching" onClick={() => setStripMetadata(!stripMetadata)} className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${stripMetadata ? 'bg-red-500' : 'bg-gray-600'}`}>
                     <span className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${stripMetadata ? 'translate-x-5' : 'translate-x-1'}`} />
                   </button>
                 </div>
@@ -416,7 +416,7 @@ export default function SecretUploader() {
                   <KeyRound className="w-4 h-4 mr-2 text-blue-400" />
                   Custom Lock
                 </label>
-                <button type="button" role="switch" aria-checked={usePassword} onClick={() => setUsePassword(!usePassword)} className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${usePassword ? 'bg-blue-500' : 'bg-gray-600'}`}>
+                <button type="button" role="switch" aria-checked={usePassword} aria-label="Toggle custom lock" onClick={() => setUsePassword(!usePassword)} className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${usePassword ? 'bg-blue-500' : 'bg-gray-600'}`}>
                   <span className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${usePassword ? 'translate-x-5' : 'translate-x-1'}`} />
                 </button>
               </div>
@@ -429,7 +429,7 @@ export default function SecretUploader() {
                   <Globe className="w-4 h-4 mr-2 text-orange-400" />
                   Geofencing / IP
                 </label>
-                <button type="button" role="switch" aria-checked={useLockdown} onClick={() => setUseLockdown(!useLockdown)} className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${useLockdown ? 'bg-orange-500' : 'bg-gray-600'}`}>
+                <button type="button" role="switch" aria-checked={useLockdown} aria-label="Toggle geofencing" onClick={() => setUseLockdown(!useLockdown)} className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${useLockdown ? 'bg-orange-500' : 'bg-gray-600'}`}>
                   <span className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${useLockdown ? 'translate-x-5' : 'translate-x-1'}`} />
                 </button>
               </div>
@@ -443,7 +443,7 @@ export default function SecretUploader() {
                     <Lock className="w-4 h-4 mr-2 text-green-400" />
                     Anonymize Names
                   </label>
-                  <button type="button" role="switch" aria-checked={anonymizeFilenames} onClick={() => setAnonymizeFilenames(!anonymizeFilenames)} className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${anonymizeFilenames ? 'bg-green-500' : 'bg-gray-600'}`}>
+                  <button type="button" role="switch" aria-checked={anonymizeFilenames} aria-label="Toggle filename anonymization" onClick={() => setAnonymizeFilenames(!anonymizeFilenames)} className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${anonymizeFilenames ? 'bg-green-500' : 'bg-gray-600'}`}>
                     <span className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${anonymizeFilenames ? 'translate-x-5' : 'translate-x-1'}`} />
                   </button>
                 </div>

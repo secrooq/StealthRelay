@@ -430,6 +430,7 @@ export default function GuestSecretUploader() {
                             type="button" 
                             onClick={() => removeFile(index)} 
                             className="p-2 text-slate-500 hover:text-red-400 transition-colors"
+                            aria-label="Remove file"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -476,6 +477,9 @@ export default function GuestSecretUploader() {
                   <button
                     type="button"
                     onClick={() => setUsePassword(!usePassword)}
+                    role="switch"
+                    aria-checked={usePassword}
+                    aria-label="Toggle custom lock key"
                     className={`relative inline-flex h-5 w-9 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${usePassword ? 'bg-[#d4af37]' : 'bg-white/10'}`}
                   >
                     <span className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${usePassword ? 'translate-x-4' : 'translate-x-0'}`} />
@@ -495,6 +499,7 @@ export default function GuestSecretUploader() {
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
                       className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
                     >
                       {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
@@ -525,6 +530,9 @@ export default function GuestSecretUploader() {
                   <button
                     type="button"
                     onClick={() => setStripMetadata(!stripMetadata)}
+                    role="switch"
+                    aria-checked={stripMetadata}
+                    aria-label="Toggle metadata sterilization"
                     className={`relative inline-flex h-5 w-9 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${stripMetadata ? 'bg-[#4ade80]' : 'bg-white/10'}`}
                   >
                     <span className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${stripMetadata ? 'translate-x-4' : 'translate-x-0'}`} />
@@ -545,6 +553,9 @@ export default function GuestSecretUploader() {
                   <button
                     type="button"
                     onClick={() => setAnonymizeFilenames(!anonymizeFilenames)}
+                    role="switch"
+                    aria-checked={anonymizeFilenames}
+                    aria-label="Toggle filename anonymization"
                     className={`relative inline-flex h-5 w-9 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${anonymizeFilenames ? 'bg-[#4ade80]' : 'bg-white/10'}`}
                   >
                     <span className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${anonymizeFilenames ? 'translate-x-4' : 'translate-x-0'}`} />
