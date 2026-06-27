@@ -61,8 +61,9 @@ async function hashPassword(password: string, salt: string, iterations: number =
 }
 
 async function verifyTurnstile(token: string): Promise<boolean> {
-  const secret = getEnv("TURNSTILE_SECRET_KEY") || "1x00000000000000000000000000000000AA";
-  if (secret.startsWith("1x")) {
+  const secret = getEnv("TURNSTILE_SECRET_KEY");
+  if (!secret) return false;
+  if (secret.startsWith("1x") && process.env.NODE_ENV !== "production") {
     return true;
   }
   const formData = new FormData();
