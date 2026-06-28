@@ -201,56 +201,67 @@ export async function GET(request: Request, context: { params: Promise<{ slug?: 
       let forwardCount = 0;
 
       if (db) {
-        try {
-          const fileStats: any = await db.prepare(`
-            SELECT COUNT(*) as total_files, COALESCE(SUM(file_size), 0) as total_bytes
-            FROM vault_files
-          `).first();
-          if (fileStats) {
-            fileCount = Number(fileStats.total_files || 0);
-            totalCapacity = Number(fileStats.total_bytes || 0);
-          }
-        } catch (e: any) {
-          logger.error("ADMIN_STATS: Failed to query vault_files.", e.message);
-        }
-
-        try {
-          const emailStats: any = await db.prepare(`
-            SELECT COUNT(*) as total_aliases, COALESCE(SUM(forward_count), 0) as total_forwards
-            FROM relay_aliases
-          `).first();
-          if (emailStats) {
-            aliasCount = Number(emailStats.total_aliases || 0);
-            forwardCount = Number(emailStats.total_forwards || 0);
-          }
-        } catch (e: any) {
-          logger.error("ADMIN_STATS: Failed to query relay_aliases.", e.message);
-        }
-
-        try {
-          const userStats: any = await db.prepare(`
-            SELECT COUNT(DISTINCT user_id) as total_users 
-            FROM vault_users
-          `).first();
-          if (userStats) {
-            userCount = Number(userStats.total_users || 0);
-          }
-        } catch (e: any) {
-          logger.error("ADMIN_STATS: Failed to query vault_users.", e.message);
-        }
-
-        try {
-          const secretStats: any = await db.prepare(`
-            SELECT COUNT(*) as active_secrets 
-            FROM stealth_secrets 
-            WHERE is_viewed = 0 AND expires_at > datetime('now')
-          `).first();
-          if (secretStats) {
-            secretCount = Number(secretStats.active_secrets || 0);
-          }
-        } catch (e: any) {
-          logger.error("ADMIN_STATS: Failed to query stealth_secrets.", e.message);
-        }
+        // ⚡ Bolt Optimization:
+        // Why: Independent D1 queries executed sequentially introduce significant N+1 network latency.
+        // What: Grouped queries using Promise.all() to execute concurrently.
+        // Impact: Reduces aggregate query latency from sum(n) to max(n) while preserving fault tolerance.
+        await Promise.all([
+          (async () => {
+            try {
+              const fileStats: any = await db.prepare(`
+                SELECT COUNT(*) as total_files, COALESCE(SUM(file_size), 0) as total_bytes
+                FROM vault_files
+              `).first();
+              if (fileStats) {
+                fileCount = Number(fileStats.total_files || 0);
+                totalCapacity = Number(fileStats.total_bytes || 0);
+              }
+            } catch (e: any) {
+              logger.error("ADMIN_STATS: Failed to query vault_files.", e.message);
+            }
+          })(),
+          (async () => {
+            try {
+              const emailStats: any = await db.prepare(`
+                SELECT COUNT(*) as total_aliases, COALESCE(SUM(forward_count), 0) as total_forwards
+                FROM relay_aliases
+              `).first();
+              if (emailStats) {
+                aliasCount = Number(emailStats.total_aliases || 0);
+                forwardCount = Number(emailStats.total_forwards || 0);
+              }
+            } catch (e: any) {
+              logger.error("ADMIN_STATS: Failed to query relay_aliases.", e.message);
+            }
+          })(),
+          (async () => {
+            try {
+              const userStats: any = await db.prepare(`
+                SELECT COUNT(DISTINCT user_id) as total_users
+                FROM vault_users
+              `).first();
+              if (userStats) {
+                userCount = Number(userStats.total_users || 0);
+              }
+            } catch (e: any) {
+              logger.error("ADMIN_STATS: Failed to query vault_users.", e.message);
+            }
+          })(),
+          (async () => {
+            try {
+              const secretStats: any = await db.prepare(`
+                SELECT COUNT(*) as active_secrets
+                FROM stealth_secrets
+                WHERE is_viewed = 0 AND expires_at > datetime('now')
+              `).first();
+              if (secretStats) {
+                secretCount = Number(secretStats.active_secrets || 0);
+              }
+            } catch (e: any) {
+              logger.error("ADMIN_STATS: Failed to query stealth_secrets.", e.message);
+            }
+          })()
+        ]);
       }
 
       return NextResponse.json({
