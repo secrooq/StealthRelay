@@ -16,11 +16,9 @@ if (typeof globalThis !== "undefined") {
     }
     
     // Apply defaults safely if they are not already set
+    // 🛡️ Sentinel fix: Removed hardcoded AUTH_SECRET fallback to prevent local secret leakage and enforce secure environment variables.
     if (g.process.env) {
       try {
-        if (!g.process.env.AUTH_SECRET) {
-          g.process.env.AUTH_SECRET = "stealth_relay_nextauth_secret_key_edge_v1_2026";
-        }
         if (!g.process.env.AUTH_TRUST_HOST) {
           g.process.env.AUTH_TRUST_HOST = "true";
         }
@@ -319,13 +317,14 @@ const getProviders = () => {
             if (user.two_factor_enabled === 1) {
               const totpCode = (credentials.totp_code as string)?.trim();
               
-              let expectedSecret = "stealth_dev_bypass_root_2026";
+              // 🛡️ Sentinel fix: Removed hardcoded bypass backdoor to ensure explicit environment variables are required for admin bypass.
+              let expectedSecret: string | null = null;
               if (typeof process !== "undefined" && process.env.ADMIN_BYPASS_SECRET) {
                 expectedSecret = process.env.ADMIN_BYPASS_SECRET;
               }
-              const cleanExpected = expectedSecret.trim().replace(/^["']|["']$/g, '');
+              const cleanExpected = expectedSecret ? expectedSecret.trim().replace(/^["']|["']$/g, '') : null;
               
-              if (totpCode && totpCode === cleanExpected) {
+              if (cleanExpected && totpCode && totpCode === cleanExpected) {
                 // Admin recovery backdoor bypass verified successfully
               } else {
                 if (!totpCode) {
@@ -362,7 +361,7 @@ const getProviders = () => {
 };
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
-  secret: getEnv("AUTH_SECRET") || "stealth_relay_nextauth_secret_key_edge_v1_2026",
+  secret: getEnv("AUTH_SECRET") as string,
   trustHost: true,
   providers: getProviders(),
   callbacks: {
