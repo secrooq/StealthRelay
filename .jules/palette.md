@@ -1,0 +1,3 @@
+## 2026-06-29 - [Interactive Toggle Accessibility]
+**Learning:** When implementing interactive elements that toggle state (e.g., mobile menus, dropdowns, support widgets), static ARIA labels like "Toggle Menu" or "Open Support" become inaccurate when the state changes. Furthermore, missing `aria-expanded` attributes leave screen reader users unaware of the current open/closed state.
+**Action:** Always ensure `aria-expanded` attributes are bound to the open state boolean, and use dynamic `aria-label` values that explicitly describe the action to be performed in the *current* state (e.g., `aria-label={isOpen ? "Close Menu" : "Open Menu"}`).
