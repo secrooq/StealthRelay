@@ -375,6 +375,7 @@ export default function SecretReader({ id }: { id: string }) {
                         download={file.name}
                         className="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center hover:bg-[#d4af37] hover:text-black transition-all border border-white/10 shrink-0 text-gray-300"
                         title="Download file"
+                        aria-label="Download file"
                       >
                         <Download className="w-4 h-4" />
                       </a>

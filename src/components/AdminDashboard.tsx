@@ -1921,6 +1921,7 @@ export default function AdminDashboard() {
                     ])}
                     className="p-1.5 text-slate-455 hover:text-white transition"
                     title="Clear Console"
+                    aria-label="Clear Console"
                   >
                     <RefreshCcw className="w-3.5 h-3.5" />
                   </button>
