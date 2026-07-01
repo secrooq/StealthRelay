@@ -1,0 +1,6 @@
+## 2025-02-14 - Fix Reflected XSS in Magic Link Callback
+**Vulnerability:** Found two XSS vectors in `src/app/api/auth/magic/callback/route.ts`. A DOM-based XSS where `div.innerHTML = '&gt; ' + text;` was vulnerable if `text` contained unescaped HTML, and a reflected XSS in the inline `<script>` tag where `email` and `token` parameters were injected dynamically via `JSON.stringify()` without escaping `<` and `>`.
+**Learning:** React/Next.js normally auto-escapes, but when serving raw HTML strings (like Next.js Route Handlers returning `new NextResponse(html)`), the developer is fully responsible for context-aware encoding. Using `JSON.stringify()` inside an inline `<script>` is a known anti-pattern if `<` and `>` are not escaped, because an attacker can inject `</script><script>alert(1)</script>` which the HTML parser prioritizes over the JavaScript string context.
+**Prevention:**
+1. Use `div.textContent` instead of `innerHTML` when appending plain text logs to the DOM.
+2. When injecting server-side variables into an inline `<script>` tag using `JSON.stringify()`, always append `.replace(/</g, '\\u003c').replace(/>/g, '\\u003e')` to prevent the browser's HTML parser from interpreting script closing tags prematurely.
