@@ -18,9 +18,6 @@ if (typeof globalThis !== "undefined") {
     // Apply defaults safely if they are not already set
     if (g.process.env) {
       try {
-        if (!g.process.env.AUTH_SECRET) {
-          g.process.env.AUTH_SECRET = "stealth_relay_nextauth_secret_key_edge_v1_2026";
-        }
         if (!g.process.env.AUTH_TRUST_HOST) {
           g.process.env.AUTH_TRUST_HOST = "true";
         }
