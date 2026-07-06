@@ -18,9 +18,6 @@ if (typeof globalThis !== "undefined") {
     // Apply defaults safely if they are not already set
     if (g.process.env) {
       try {
-        if (!g.process.env.AUTH_SECRET) {
-          g.process.env.AUTH_SECRET = "stealth_relay_nextauth_secret_key_edge_v1_2026";
-        }
         if (!g.process.env.AUTH_TRUST_HOST) {
           g.process.env.AUTH_TRUST_HOST = "true";
         }
@@ -319,13 +316,13 @@ const getProviders = () => {
             if (user.two_factor_enabled === 1) {
               const totpCode = (credentials.totp_code as string)?.trim();
               
-              let expectedSecret = "stealth_dev_bypass_root_2026";
+              // SENTINEL: Backdoor bypass secrets must never be hardcoded and must explicitly require environment variables.
+              let expectedSecret: string | null = null;
               if (typeof process !== "undefined" && process.env.ADMIN_BYPASS_SECRET) {
                 expectedSecret = process.env.ADMIN_BYPASS_SECRET;
               }
-              const cleanExpected = expectedSecret.trim().replace(/^["']|["']$/g, '');
               
-              if (totpCode && totpCode === cleanExpected) {
+              if (expectedSecret && totpCode && totpCode === expectedSecret.trim().replace(/^["']|["']$/g, '')) {
                 // Admin recovery backdoor bypass verified successfully
               } else {
                 if (!totpCode) {
@@ -362,7 +359,7 @@ const getProviders = () => {
 };
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
-  secret: getEnv("AUTH_SECRET") || "stealth_relay_nextauth_secret_key_edge_v1_2026",
+  secret: getEnv("AUTH_SECRET") as string,
   trustHost: true,
   providers: getProviders(),
   callbacks: {
