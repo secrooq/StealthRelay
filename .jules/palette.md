@@ -1,0 +1,3 @@
+## 2025-03-08 - [Interactive Elements Missing ARIA States]
+**Learning:** Several custom interactive UI elements, like the custom dropdown navigation menus and floating support widgets, relied heavily on React state (`isOpen`, `isMobileMenuOpen`) for visual changes but lacked the corresponding `aria-expanded` and `aria-label` attributes to communicate these state changes to assistive technologies.
+**Action:** When auditing custom toggle components or building new ones (like off-canvas menus, modals, or accordions), always ensure that `aria-expanded={isOpen}` and an appropriate descriptive `aria-label` are implemented alongside the `onClick` handler.

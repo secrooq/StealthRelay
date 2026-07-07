@@ -114,6 +114,7 @@ export default function FloatingSupportWidget() {
             <button 
               onClick={() => setIsOpen(false)}
               className="p-1.5 bg-white/5 hover:bg-white/10 border border-white/5 rounded-lg transition text-slate-400 hover:text-white"
+              aria-label="Close Support Terminal"
             >
               <X className="w-4 h-4" />
             </button>
@@ -323,6 +324,7 @@ export default function FloatingSupportWidget() {
             : "bg-emerald-500 text-black border-emerald-400 hover:scale-105 shadow-[0_0_25px_rgba(16,185,129,0.3)] hover:shadow-[0_0_40px_rgba(16,185,129,0.5)] animate-bounce-subtle"
         }`}
         aria-label="Open Support Terminal"
+        aria-expanded={isOpen}
       >
         {isOpen ? <X className="w-6 h-6" /> : <MessageSquare className="w-6 h-6 group-hover:rotate-3 transition-transform" />}
       </button>
