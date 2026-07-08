@@ -70,6 +70,7 @@ export default function NavMenu() {
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           className="p-2 text-slate-200 hover:text-[#e5c158] transition focus:outline-none shrink-0 z-10"
           aria-label="Toggle Navigation Menu"
+          aria-expanded={isMobileMenuOpen}
         >
           {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
@@ -100,6 +101,8 @@ export default function NavMenu() {
             <button 
               onClick={() => setIsMobileProfileOpen(!isMobileProfileOpen)}
               className="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[#e5c158] font-mono font-bold text-xs shadow-sm focus:outline-none"
+              aria-label="Toggle Mobile Profile Menu"
+              aria-expanded={isMobileProfileOpen}
             >
               {session?.user?.email ? session.user.email.charAt(0).toUpperCase() : 'U'}
             </button>
@@ -187,6 +190,7 @@ export default function NavMenu() {
               <button 
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-white/5 transition"
+                aria-label="Close System Console"
               >
                 <X className="w-5 h-5 text-slate-400" />
               </button>
@@ -330,6 +334,7 @@ export default function NavMenu() {
               <button 
                 onClick={() => setIsMobileProfileOpen(false)}
                 className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-white/5 transition"
+                aria-label="Close Operative Console"
               >
                 <X className="w-5 h-5 text-slate-400" />
               </button>
@@ -419,6 +424,8 @@ export default function NavMenu() {
               <button 
                 onClick={() => setIsUserDropdownOpen(!isUserDropdownOpen)}
                 className="flex items-center gap-2 text-sm font-sans font-medium text-slate-300 hover:text-white transition focus:outline-none"
+                aria-label="Toggle User Dropdown Menu"
+                aria-expanded={isUserDropdownOpen}
               >
                 <div className="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[#e5c158] font-bold text-sm shadow-sm hover:bg-slate-700 transition duration-300">
                   {session.user?.email ? session.user.email.charAt(0).toUpperCase() : 'U'}
