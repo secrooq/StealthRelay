@@ -1,0 +1,4 @@
+## 2024-05-24 - Default Fallback Keys and Hardcoded Secrets
+**Vulnerability:** A hardcoded backup bypass key (`stealth_dev_bypass_root_2026`) is present in the `src/auth.ts` codebase. Additionally, Turnstile fallback keys allow bypassing CAPTCHA when environment variables are not properly set.
+**Learning:** Default fallbacks for authentication secrets should be strictly disallowed to prevent unauthenticated access. Always fail closed if the required environment variables are absent. Dummy keys/bypass logic should only be active in dev environments using explicit checks (e.g., `process.env.NODE_ENV !== 'production'`).
+**Prevention:** Remove the hardcoded secret from `src/auth.ts` and set it to `null` if the environment variable is not defined. Only allow Turnstile dummy secrets to bypass verification if we explicitly check `process.env.NODE_ENV !== 'production'`.

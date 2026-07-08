@@ -5,8 +5,9 @@ import { logger } from "@/lib/logger";
 export const runtime = 'edge';
 
 async function verifyTurnstile(token: string, ip: string) {
-  const secret = getEnv("TURNSTILE_SECRET_KEY") || "1x00000000000000000000000000000000AA";
-  if (secret.startsWith("1x") || secret.startsWith("0x")) {
+  const secret = getEnv("TURNSTILE_SECRET_KEY") || null;
+  if (!secret) return false;
+  if ((secret.startsWith("1x") || secret.startsWith("0x")) && process.env.NODE_ENV !== "production") {
     return true;
   }
   
