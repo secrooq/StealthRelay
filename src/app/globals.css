@@ -1,0 +1,320 @@
+@import "tailwindcss";
+
+:root {
+  --background: #FCFCFA;
+  --foreground: #111111;
+  --muted: #8A8884;
+  --border: #EDEBE7;
+  --card-bg: #F6F5F3;
+  --card-hover: #F0EFED;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, Monaco, Consolas, monospace;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* Subtle Modern Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #D5D3CE;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8A8884;
+}
+
+/* Continuous horizontal translation for Carousel & Marquee */
+@keyframes scroll-left-to-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.carousel-track {
+  display: flex;
+  width: 200%;
+  animation: scroll-left-to-right 35s linear infinite;
+}
+
+.carousel-track:hover {
+  animation-play-state: paused;
+}
+
+.animate-marquee-ltr {
+  display: flex;
+  width: max-content;
+  animation: scroll-left-to-right 30s linear infinite;
+}
+
+.animate-marquee-ltr:hover {
+  animation-play-state: paused;
+}
+
+/* Floating Emoji Reactions */
+@keyframes float-reaction-up {
+  0% {
+    transform: translateY(20px) scale(0.6);
+    opacity: 0;
+  }
+  15% {
+    transform: translateY(0) scale(1.1);
+    opacity: 1;
+  }
+  30% {
+    transform: translateY(-30px) scale(1);
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(-110px) scale(0.95);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-180px) scale(0.85);
+    opacity: 0;
+  }
+}
+
+.animate-float-reaction {
+  animation: float-reaction-up 3.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes tile-reaction-pop {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  20% {
+    transform: scale(1.25);
+    opacity: 1;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  80% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.7) translateY(-20px);
+    opacity: 0;
+  }
+}
+
+.animate-tile-reaction {
+  animation: tile-reaction-pop 3.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* ============================================================ */
+/* WORKSPACE APPEARANCE PREFERENCES (Theme, Font, Density, Motion) */
+/* ============================================================ */
+
+html[data-ui-font="mono"] {
+  --font-sans: 'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, Monaco, Consolas, monospace;
+}
+
+html[data-ui-font="inter"] {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html[data-ui-font="system"] {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+html[data-density="compact"] {
+  font-size: 14.5px;
+}
+
+html[data-density="compact"] [data-settings-modal] .p-6 {
+  padding: 1rem;
+}
+
+html[data-density="compact"] [data-settings-modal] .p-4 {
+  padding: 0.65rem 0.85rem;
+}
+
+html[data-density="compact"] [data-workspace-shell] .p-5,
+html[data-density="compact"] [data-workspace-shell] .p-6 {
+  padding: 0.9rem 1rem;
+}
+
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+html.dark [data-workspace-shell],
+html[data-effective-theme="dark"] [data-workspace-shell] {
+  background-color: #0e1015 !important;
+  color: #f4f4f5 !important;
+}
+
+html.dark [data-settings-modal],
+html[data-effective-theme="dark"] [data-settings-modal] {
+  background-color: rgba(5, 7, 11, 0.72) !important;
+}
+
+html.dark [data-settings-dialog],
+html[data-effective-theme="dark"] [data-settings-dialog] {
+  background-color: #161922 !important;
+  color: #f4f4f5 !important;
+  border-color: #2c3140 !important;
+}
+
+:is(html.dark, html[data-effective-theme="dark"]) :is([data-workspace-shell], [data-settings-modal]) :is(aside, header, main, .bg-white, [class*="bg-white/"]) {
+  background-color: #161922 !important;
+  color: #f4f4f5 !important;
+}
+
+:is(html.dark, html[data-effective-theme="dark"]) :is([data-workspace-shell], [data-settings-modal]) :is(
+  [class*="bg-[#FBFBF9]"],
+  [class*="bg-[#FAFAFA]"],
+  [class*="bg-[#F9FAFB]"],
+  [class*="bg-[#FCFCFA]"],
+  [class*="bg-[#FAF8F5]"],
+  [class*="bg-[#F7F6F2]"],
+  [class*="bg-[#F7F7F7]"],
+  [class*="bg-[#F5F5F4]"],
+  [class*="bg-[#F3F4F6]"],
+  [class*="bg-[#F0F0F0]"],
+  [class*="bg-neutral-50"],
+  [class*="bg-gray-50"]
+) {
+  background-color: #1d212d !important;
+  color: #e4e4e7 !important;
+}
+
+:is(html.dark, html[data-effective-theme="dark"]) :is([data-workspace-shell], [data-settings-modal]) :is(
+  [class*="bg-neutral-100"],
+  [class*="bg-neutral-200"],
+  [class*="bg-[#E5E"],
+  [class*="bg-gray-100"]
+) {
+  background-color: #242937 !important;
+  color: #f4f4f5 !important;
+}
+
+/* Fix all light hover states & group-hover text so menus never flash white boxes on hover */
+:is(html.dark, html[data-effective-theme="dark"]) :is([data-workspace-shell], [data-settings-modal]) :is(
+  [class*="hover:bg-[#F"],
+  [class*="hover:bg-neutral-"],
+  [class*="hover:bg-gray-"],
+  .hover\:bg-white
+):hover {
+  background-color: #262c3b !important;
+  color: #ffffff !important;
+}
+
+:is(html.dark, html[data-effective-theme="dark"]) :is([data-workspace-shell], [data-settings-modal]) .group:hover :is(
+  [class*="group-hover:text-[#111"],
+  [class*="group-hover:text-black"]
+),
+:is(html.dark, html[data-effective-theme="dark"]) :is([data-workspace-shell], [data-settings-modal]) :is(
+  [class*="hover:text-black"],
+  [class*="hover:text-[#111"]
+):hover {
+  color: #ffffff !important;
+}
+
+/* Active sidebar / nav link stays deep elevated slate with white text */
+:is(html.dark, html[data-effective-theme="dark"]) [data-workspace-shell] :is(aside a, nav a, header a):is(.bg-black, [class*="bg-[#111111]"], [class*="bg-neutral-900"]) {
+  background-color: #273043 !important;
+  color: #ffffff !important;
+  border: 1px solid #3c4760 !important;
+}
+:is(html.dark, html[data-effective-theme="dark"]) [data-workspace-shell] :is(aside a, nav a, header a):is(.bg-black, [class*="bg-[#111111]"]) * {
+  color: #ffffff !important;
+}
+
+:is(html.dark, html[data-effective-theme="dark"]) :is([data-workspace-shell], [data-settings-modal]) :is(
+  [class*="border-[#EBEBEB]"],
+  [class*="border-[#E5E7EB]"],
+  [class*="border-[#E5E2D9]"],
+  [class*="border-[#E8E5DC]"],
+  [class*="border-[#D1D5DB]"],
+  [class*="border-[#DCDCDC]"],
+  .border-neutral-300,
+  .border-neutral-200,
+  .border-neutral-100,
+  .border-gray-200
+) {
+  border-color: #2c3140 !important;
+}
+
+:is(html.dark, html[data-effective-theme="dark"]) :is([data-workspace-shell], [data-settings-modal]) :is(
+  [class*="text-[#111111]"],
+  [class*="text-[#222222]"],
+  .text-neutral-900,
+  .text-neutral-800,
+  .text-black
+) {
+  color: #f4f4f5 !important;
+}
+
+:is(html.dark, html[data-effective-theme="dark"]) :is([data-workspace-shell], [data-settings-modal]) :is(
+  .text-neutral-700,
+  .text-neutral-600,
+  .text-neutral-500,
+  [class*="text-[#374151]"],
+  [class*="text-[#444444]"],
+  [class*="text-[#555555]"],
+  [class*="text-[#717171]"]
+) {
+  color: #b4b8c4 !important;
+}
+
+:is(html.dark, html[data-effective-theme="dark"]) :is([data-workspace-shell], [data-settings-modal]) :is(input, select, textarea) {
+  background-color: #0e1015 !important;
+  color: #f4f4f5 !important;
+  border-color: #32384a !important;
+}
+
+/* Primary action buttons only invert cleanly with guaranteed dark ink on all child spans/icons */
+:is(html.dark, html[data-effective-theme="dark"]) :is([data-workspace-shell], [data-settings-modal]) button:is(.bg-black, [class*="bg-[#111111]"], .bg-neutral-900) {
+  background-color: #f4f4f5 !important;
+  color: #09090b !important;
+}
+
+:is(html.dark, html[data-effective-theme="dark"]) :is([data-workspace-shell], [data-settings-modal]) button:is(.bg-black, [class*="bg-[#111111]"], .bg-neutral-900) :is(*, span, svg, .text-white) {
+  color: #09090b !important;
+}
+
+:is(html.dark, html[data-effective-theme="dark"]) :is([data-workspace-shell], [data-settings-modal]) button:is(.bg-black, [class*="bg-[#111111]"], .bg-neutral-900):hover {
+  background-color: #e4e4e7 !important;
+  color: #09090b !important;
+}

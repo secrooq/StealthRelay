@@ -1,0 +1,40 @@
+[package]
+name = "stealth-vault-sync"
+version = "0.1.0"
+description = "StealthRelay Zero-Knowledge Vault Desktop Sync Client"
+authors = ["StealthRelay Team"]
+license = "MIT"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2.0.0", features = [] }
+
+[dependencies]
+tauri = { version = "2.0.0", features = ["tray-icon"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1", features = ["full"] }
+
+# MIT Crates requested by user specification
+notify = "6.1"           # notify-rs/notify (MIT)
+aes-gcm = "0.10"         # RustCrypto/AEADs (MIT)
+argon2 = "0.5"           # RustCrypto/password-hashes (MIT)
+bip39 = "2.0"            # bip39 (MIT)
+keyring = "2.1"          # keyring-rs (MIT) - OS keychain integration
+
+# Networking, Hashing & Utilities
+reqwest = { version = "0.12", features = ["json", "multipart", "stream"] }
+sha2 = "0.10"
+hex = "0.4"
+directories = "5.0"
+chrono = "0.4"
+futures = "0.3"
+rand = "0.8"
+base64 = "0.22"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "z"
+strip = true
